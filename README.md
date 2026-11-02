@@ -94,65 +94,19 @@ numeric `metrics`.
 
 # การกำหนด Skill ให้กับ Agent ใน Project
 
-## 1. Claude Code (claude-code / Claude Desktop)
-
-### ใช้กับ Claude Desktop (prompts)
-
-สร้างไฟล์ `.claude/prompts/` ใน project ของคุณ:
-
-```
-{Project}/
-├── .claude/
-│   └── prompts/
-│       ├── llm-wiki.md         ← ใช้ AGENTS.linux.md หรือ AGENTS.windows.md
-│       └── custom-skill.md     ← skill อื่น ๆ ตามต้องการ
-```
-
-**ขั้นตอน:**
-
-1. **คัดลอกไฟล์ AGENTS** ไปที่ `.claude/prompts/llm-wiki.md`:
-   - Linux/macOS: คัดลอก `AGENTS.linux.md`
-   - Windows: คัดลอก `AGENTS.windows.md`
-
-2. **เพิ่ม skill อื่น ๆ** ใน `.claude/prompts/` แต่ละไฟล์จะเป็น prompt ที่เรียกใช้เฉพาะเมื่อต้องการ
-
-3. **เรียกใช้ skill** ใน Claude Desktop โดยพิมพ์ `/llm-wiki` ในแชท
-
-### ใช้กับ Claude Code (CLI)
-
-เพิ่มไฟล์ `.clauderc` หรือ `CLAUDE.md` ที่ root ของ project:
-
-```bash
-# คัดลอก AGENTS สำหรับ platform ของคุณ
-cp AGENTS.linux.md CLAUDE.md    # Linux/macOS
-# หรือ
-cp AGENTS.windows.md CLAUDE.md  # Windows
-```
-
-Claude Code จะอ่าน `CLAUDE.md` อัตโนมัติเมื่ออยู่ใน project directory
-
-## 2. pi (pi-coding-agent)
+## pi (pi-coding-agent)
 
 ### ใช้กับ pi Agent
 
-pi อ่าน **built-in skills** จาก `~/.pi/agent/skills/` และ **custom skills** จาก `{Project}/.agents/skills/` หรือ `{userprofile}/.pi/.agents/skills/`
-
-**ขั้นตอน:**
-
-1. **คัดลอก AGENTS** ไปที่ `{Project}/AGENTS.md` (หรือชื่ออื่น):
-   - Linux/macOS: คัดลอก `AGENTS.linux.md`
-   - Windows: คัดลอก `AGENTS.windows.md`
-
-2. **pi อ่านไฟล์ที่ root ของ project** โดยอัตโนมัติ — ไม่ต้องกำหนดค่าเพิ่ม
+pi อ่าน **built-in skills** จาก `~/.pi/agent/skills/` และ **custom skills** จาก `{userprofile}/.pi/.agents/skills/`
 
 ### วิธีกำหนด Skill ให้ pi
 
-pi รองรับ **built-in skills** ที่ติดตั้งไว้ที่ `~/.pi/agent/skills/` และ **custom skills** ใน project:
+pi รองรับ **built-in skills** ที่ติดตั้งไว้ที่ `~/.pi/agent/skills/` และ **global custom skills** ที่ `{userprofile}/.pi/.agents/skills/`:
 
 > **หมายเหตุ:**
 > - `~/.pi/agent/skills/` — built-in skills (ติดตั้งมาพร้อม pi)
 > - `{userprofile}/.pi/.agents/skills/` — global custom skills (ทุก project ใช้ได้)
-> - `{Project}/.agents/skills/` — project-specific skills (ใช้เฉพาะ project นี้)
 
 #### Built-in Skills (มีอยู่แล้ว)
 
@@ -172,15 +126,14 @@ ls ~/.pi/agent/skills/
 
 #### Custom Skills (สร้างเอง)
 
-สร้างโฟลเดอร์ `{Project}/.agents/skills/` สำหรับ custom skills ใน project (หรือ `{userprofile}/.pi/.agents/skills/` สำหรับ global):
+สร้างโฟลเดอร์ `{userprofile}/.pi/.agents/skills/` สำหรับ global custom skills:
 
 ```
-{Project}/
-└── .agents/
-    └── skills/
-        └── my-custom-skill/
-            ├── SKILL.md        ← คำแนะนำและ triggers ของ skill
-            └── scripts/        ← scripts ที่ skill ใช้
+{userprofile}/.pi/.agents/
+└── skills/
+    └── my-custom-skill/
+        ├── SKILL.md        ← คำแนะนำและ triggers ของ skill
+        └── scripts/        ← scripts ที่ skill ใช้
 ```
 
 **ตัวอย่าง `SKILL.md`:**
@@ -202,7 +155,7 @@ description: อธิบายว่า skill นี้ทำอะไร — �
 ```
 
 **การ activate:**
-- pi จะตรวจจับ custom skills ใน `{Project}/.agents/skills/` อัตโนมัติเมื่ออยู่ใน project (global skills ที่ `{userprofile}/.pi/.agents/skills/` ใช้ได้ทุก project)
+- pi จะตรวจจับ custom skills ใน `{userprofile}/.pi/.agents/skills/` อัตโนมัติ — ใช้ได้ทุก project
 - Trigger โดย `description` ใน frontmatter (เช่น "build graph", "ingest")
 - เรียกใช้ด้วย `/skill:my-custom-skill` เพื่อ force load (หากโมเดลไม่โหลดอัตโนมัติ)
 
@@ -232,9 +185,8 @@ jsony-reader --path {Project} validate    # ตรวจสอบ schema
 
 | | Claude Code/Desktop | pi |
 |---|---|---|
-| **Location** | `.claude/prompts/` หรือ `CLAUDE.md` | `{Project}/AGENTS.md` |
 | **Global config** | `~/.claude/settings.json` | `~/.pi/agent/prompts/orchestrator.md` |
-| **Custom skills** | `.claude/prompts/*.md` | `{userprofile}/.pi/.agents/skills/` (global) · `{Project}/.agents/skills/` (project) · `~/.pi/agent/skills/` (built-in)
+| **Custom skills** | N/A | `{userprofile}/.pi/.agents/skills/` (global) · `~/.pi/agent/skills/` (built-in)
 | **Built-in skills** | ต้อง install เอง | มีอยู่แล้ว (`wiki-agent`, `context7`, `brave-search` ฯลฯ) |
 | **Call skill** | `/filename.md` | Trigger โดย description ใน frontmatter |
 
