@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Install jsony-reader to ~/.claude/scripts/jsony-reader (or custom DEST).
+# Install jsony-reader to ~/.pi/scripts/jsony-reader (or custom DEST).
 # Idempotent: safe to re-run. Requires Python 3 (stdlib only).
 set -euo pipefail
 
-DEST="${1:-$HOME/.claude/scripts/jsony-reader}"
+DEST="${1:-$HOME/.pi/scripts/jsony-reader}"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Find python3 or python

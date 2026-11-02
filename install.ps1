@@ -8,7 +8,7 @@
     jsony-reader.cmd batch wrapper so the tool is callable from any
     Command Prompt or PowerShell session (if DEST is on PATH).
 
-    Default destination: $env:USERPROFILE\.claude\scripts\jsony-reader
+    Default destination: $env:USERPROFILE\.pi\scripts\jsony-reader
 
 .PARAMETER Dest
     Custom installation directory (optional).
@@ -19,7 +19,7 @@
 #>
 
 param(
-    [string]$Dest = "$env:USERPROFILE\.claude\scripts\jsony-reader"
+    [string]$Dest = "$env:USERPROFILE\.pi\scripts\jsony-reader"
 )
 
 $ErrorActionPreference = "Stop"

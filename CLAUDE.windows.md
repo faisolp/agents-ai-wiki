@@ -113,7 +113,7 @@ Agent เป็นเจ้าของ (owns) เลเยอร์ `wiki/` แ
 ## jsony-reader (Wiki Log Tool)
 
 `jsony-reader` เป็น CLI tool สำหรับจัดการ `wiki/.system/audit.log.json` โดยใช้ JSONY parser (parse/serialize JSON แบบ tolerant — trailing commas, comments, unquoted keys) Pure Python 3, ไม่มี dependency
-Source: `https://github.com/faisolp/jsony`
+Source: `https://github.com/faisolp/agents-ai-wiki`
 
 **ตำแหน่งมาตรฐาน:** `%USERPROFILE%\.claude\scripts\jsony-reader\jsony-reader.cmd`
 
@@ -121,11 +121,11 @@ Source: `https://github.com/faisolp/jsony`
 เมื่อเริ่ม session ให้ตรวจว่ามี tool หรือยัง ถ้าไม่มีให้ clone แล้วติดตั้งจาก repo:
 ```powershell
 if (-not (Test-Path "$env:USERPROFILE\.claude\scripts\jsony-reader\jsony-reader.cmd")) {
-  git clone https://github.com/faisolp/jsony.git "$env:USERPROFILE\.claude\scripts\.jsony-src"
+  git clone https://github.com/faisolp/agents-ai-wiki.git "$env:USERPROFILE\.claude\scripts\.jsony-src"
   & "$env:USERPROFILE\.claude\scripts\.jsony-src\install.ps1"   # ติดตั้งไปที่ %USERPROFILE%\.claude\scripts\jsony-reader
 }
 ```
-> **หมายเหตุ:** source ของ `jsony-reader` (JSONY parser + CLI wrapper) อยู่ที่ `https://github.com/faisolp/jsony` แล้ว มี `install.ps1` สำหรับ Windows โดยเฉพาะ — bootstrap คือ clone แล้วรัน `install.ps1` ไม่ต้องสร้างใหม่จาก parser ต้นฉบับอีก หาก `jsony-reader.cmd` มีอยู่แล้วให้ข้ามขั้นนี้ไปเลย
+> **หมายเหตุ:** source ของ `jsony-reader` (JSONY parser + CLI wrapper) อยู่ที่ `https://github.com/faisolp/agents-ai-wiki` แล้ว — bootstrap คือ clone แล้วรัน `install.ps1` ไม่ต้องสร้างใหม่จาก parser ต้นฉบับอีก หาก `jsony-reader.cmd` มีอยู่แล้วให้ข้ามขั้นนี้ไปเลย
 >
 > **ทางลัด:** ไม่ต้อง install ก็ได้ — รันตรงจาก repo folder ที่ clone มาได้เลยผ่าน `jsony-reader.cmd` ที่แนบมาในนั้น (`.\jsony-reader.cmd --path {Project} init`)
 >

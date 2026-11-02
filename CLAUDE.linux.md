@@ -113,7 +113,7 @@ Agent เป็นเจ้าของ (owns) เลเยอร์ `wiki/` แ
 ## jsony-reader (Wiki Log Tool)
 
 `jsony-reader` เป็น CLI tool สำหรับจัดการ `wiki/.system/audit.log.json` โดยใช้ JSONY parser (parse/serialize JSON แบบ tolerant — trailing commas, comments, unquoted keys) Pure Python 3, ไม่มี dependency
-Source: `https://github.com/faisolp/jsony`
+Source: `https://github.com/faisolp/agents-ai-wiki`
 
 **ตำแหน่งมาตรฐาน:** `~/.claude/scripts/jsony-reader/jsony-reader`
 
@@ -121,11 +121,11 @@ Source: `https://github.com/faisolp/jsony`
 เมื่อเริ่ม session ให้ตรวจว่ามี tool หรือยัง ถ้าไม่มีให้ clone แล้วติดตั้งจาก repo:
 ```bash
 if [ ! -x ~/.claude/scripts/jsony-reader/jsony-reader ]; then
-  git clone https://github.com/faisolp/jsony.git ~/.claude/scripts/.jsony-src
+  git clone https://github.com/faisolp/agents-ai-wiki.git ~/.claude/scripts/.jsony-src
   bash ~/.claude/scripts/.jsony-src/install.sh   # ติดตั้งไปที่ ~/.claude/scripts/jsony-reader
 fi
 ```
-> **หมายเหตุ:** source ของ `jsony-reader` (JSONY parser + CLI wrapper) อยู่ที่ `https://github.com/faisolp/jsony` แล้ว — bootstrap คือ clone แล้วรัน `install.sh` ในนั้น ไม่ต้องสร้างใหม่จาก parser ต้นฉบับอีก หาก `~/.claude/scripts/jsony-reader/jsony-reader` มีอยู่แล้วและ executable ให้ข้ามขั้นนี้ไปเลย
+> **หมายเหตุ:** source ของ `jsony-reader` (JSONY parser + CLI wrapper) อยู่ที่ `https://github.com/faisolp/agents-ai-wiki` แล้ว — bootstrap คือ clone แล้วรัน `install.sh` ในนั้น ไม่ต้องสร้างใหม่จาก parser ต้นฉบับอีก หาก `~/.claude/scripts/jsony-reader/jsony-reader` มีอยู่แล้วและ executable ให้ข้ามขั้นนี้ไปเลย
 >
 > **แนะนำ:** หลัง install แล้ว เพิ่ม `~/.claude/scripts/jsony-reader` เข้า `PATH` (installer จะ print คำสั่งให้) เพื่อเรียก `jsony-reader` ตรง ๆ ได้จากทุก terminal โดยไม่ต้องพิมพ์ path เต็ม
 
