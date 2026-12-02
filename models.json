@@ -1,0 +1,28 @@
+{
+  "providers": {
+    "local": {
+      "baseUrl": "https://ai-service.epg.co.th/v1",
+      "api": "openai-completions",
+      "apiKey": <yore-api-key>,
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false,
+        "maxTokensField": "max_tokens"
+      },
+      "models": [
+        {
+          "id": "qwen3.6",
+          "name": "Qwen 3.6 35B A3B NVFP4 TM",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 128000,
+          "maxTokens": 16384,
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+          "compat": {
+            "thinkingFormat": "qwen-chat-template"
+          }
+        }
+      ]
+    }
+  }
+}
